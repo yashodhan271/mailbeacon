@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MailBeacon</title>
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../icons/icon48.png" alt="">MailBeacon</div>
+    <span id="status" class="status">Checking…</span>
+  </header>
+
+  <section id="main">
+    <div class="kpis">
+      <div class="kpi"><b id="kSent">—</b><span>Tracked (7d)</span></div>
+      <div class="kpi"><b id="kRate">—</b><span>Open rate</span></div>
+      <div class="kpi"><b id="kClicks">—</b><span id="kClicksLabel">Opens (7d)</span></div>
+    </div>
+    <h3 class="list-title">Recent emails</h3>
+    <ul id="list" class="list"></ul>
+  </section>
+
+  <footer>
+    <button id="dashBtn" class="btn primary">Open dashboard</button>
+    <button id="gmailBtn" class="btn">Gmail</button>
+    <button id="settingsBtn" class="btn ghost" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </footer>
+  <p class="credit">Created by <a href="https://www.linkedin.com/in/yashodhan-advankar/" target="_blank" rel="noopener" title="Yashodhan Advankar on LinkedIn">Yashodhan Advankar</a></p>
+</body>
+</html>

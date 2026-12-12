@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "MailBeacon – Free Email Tracker for Gmail",
+  "short_name": "MailBeacon",
+  "version": "1.0.0",
+  "author": "Yashodhan Advankar",
+  "homepage_url": "https://github.com/yashodhan271/mailbeacon",
+  "description": "Know when your Gmail and Outlook emails are opened. Plug & play, 100% free, unlimited, no branding, no account.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "MailBeacon",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications", "declarativeNetRequest", "scripting", "offscreen"],
+  "host_permissions": [
+    "https://ntfy.sh/*",
+    "https://mail.google.com/*",
+    "https://outlook.live.com/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.cloud.microsoft/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content/core.js", "content/gmail.js"],
+      "css": ["content/ui.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://outlook.live.com/*", "https://outlook.office.com/*", "https://outlook.office365.com/*", "https://outlook.cloud.microsoft/*"],
+      "js": ["content/core.js", "content/outlook.js"],
+      "css": ["content/ui.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

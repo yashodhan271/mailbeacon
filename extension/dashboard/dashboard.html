@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MailBeacon — Dashboard</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="../icons/icon48.png" alt="">MailBeacon</div>
+    <nav>
+      <a href="#emails" data-view="emails">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Emails
+      </a>
+      <a href="#insights" data-view="insights">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights
+      </a>
+      <a href="#settings" data-view="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <span id="connStatus" class="status">Checking…</span>
+      <p class="small muted">100% free · unlimited · no branding.<br>No account, no setup.</p>
+      <p class="small muted credit">Created by <a href="https://www.linkedin.com/in/yashodhan-advankar/" target="_blank" rel="noopener" title="Yashodhan Advankar on LinkedIn">Yashodhan Advankar</a></p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- EMAILS -->
+    <section id="view-emails" class="view" hidden>
+      <header class="page-head">
+        <div><h1>Tracked emails</h1><p class="muted" id="emailsSub">Every email you send with tracking on.</p></div>
+        <div class="actions">
+          <button id="exportBtn" class="btn">Export CSV</button>
+          <button id="refreshBtn" class="btn">Refresh</button>
+        </div>
+      </header>
+      <div class="toolbar">
+        <input id="search" class="input" type="search" placeholder="Search subject or recipient…" autocomplete="off">
+        <div class="segmented" role="radiogroup" aria-label="Filter">
+          <button data-status="all" class="active">All</button>
+          <button data-status="opened">Opened</button>
+          <button data-status="unopened">Not opened</button>
+        </div>
+      </div>
+      <div id="emailsNotice"></div>
+      <div class="card table-wrap">
+        <table class="table">
+          <thead><tr><th></th><th>Subject</th><th>To</th><th>Sent</th><th class="num">Opens</th><th>Last opened</th><th class="num col-clicks">Clicks</th></tr></thead>
+          <tbody id="emailRows"></tbody>
+        </table>
+        <div id="emailsEmpty" class="empty" hidden></div>
+      </div>
+      <div class="more"><button id="moreBtn" class="btn" hidden>Load more</button></div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="view-insights" class="view" hidden>
+      <header class="page-head">
+        <div><h1>Insights</h1><p class="muted">Real (human) engagement only — prefetches, scanners and your own views are filtered out.</p></div>
+        <select id="period" class="input period">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="365">Last 12 months</option>
+        </select>
+      </header>
+      <div id="insightsNotice"></div>
+      <div class="kpi-grid">
+        <div class="card kpi"><span>Emails tracked</span><b id="iSent">—</b></div>
+        <div class="card kpi"><span>Open rate</span><b id="iRate">—</b></div>
+        <div class="card kpi"><span>Median time to first open</span><b id="iTto">—</b></div>
+        <div class="card kpi col-clicks"><span>Click rate</span><b id="iCtr">—</b></div>
+        <div class="card kpi"><span>Fake opens filtered</span><b id="iFiltered">—</b></div>
+      </div>
+      <div class="grid-2">
+        <div class="card panel">
+          <h2>When your recipients read email</h2>
+          <p class="muted small">Opens by weekday and hour, in your time zone.</p>
+          <div id="heatmap" class="heatmap"></div>
+          <div class="best" id="bestTime"></div>
+        </div>
+        <div class="card panel">
+          <h2>How fast emails get opened</h2>
+          <p class="muted small">Time between sending and the first real open.</p>
+          <div id="ttoBars" class="bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view" hidden>
+      <header class="page-head"><div><h1>Settings</h1><p class="muted">MailBeacon works out of the box — nothing to set up.</p></div></header>
+
+      <div class="card panel">
+        <h2>1 · Tracking mode</h2>
+        <div class="mode" id="modeRelay">
+          <div class="mode-head"><b>Plug &amp; play</b><span class="pill" id="relayPill"></span></div>
+          <p class="muted small">Works instantly, no account and no server. When a recipient opens your email, the open is relayed through
+            the free <a href="https://ntfy.sh" target="_blank" rel="noreferrer">ntfy.sh</a> service on a private random channel. Only a random ID passes through it —
+            subjects, recipients and your history stay in this browser.</p>
+        </div>
+        <div class="mode" id="modeOwn">
+          <div class="mode-head"><b>Own server</b><span class="pill" id="ownPill"></span></div>
+          <p class="muted small">Optional upgrade: adds <b>link-click tracking</b>, smarter bot filtering (Apple Mail, security scanners) and sync across computers.</p>
+          <details class="guide" id="guide">
+            <summary>Set up your own free server (~5 minutes, needs Node.js)</summary>
+            <ol>
+              <li>Install <a href="https://nodejs.org" target="_blank" rel="noreferrer">Node.js</a> (LTS).</li>
+              <li>Open a terminal in the <code>server</code> folder that came with MailBeacon.</li>
+              <li>Run <code>npm install</code> then <code>npm run setup</code> and sign in to Cloudflare (free, no card).</li>
+              <li>Paste the printed <b>Server URL</b> and <b>API key</b> below.</li>
+            </ol>
+            <form id="connForm" class="form">
+              <label>Server URL<input id="serverUrl" class="input" placeholder="https://mailbeacon.your-name.workers.dev" autocomplete="off" spellcheck="false"></label>
+              <label>API key<input id="apiKey" class="input" type="password" placeholder="Printed by the setup script" autocomplete="off" spellcheck="false"></label>
+              <div class="form-actions">
+                <button class="btn primary" type="submit" id="connectBtn">Save &amp; connect</button>
+                <button class="btn" type="button" id="disconnectBtn">Switch back to plug &amp; play</button>
+                <span id="connResult" class="small"></span>
+              </div>
+            </form>
+          </details>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h2>2 · Tracking defaults</h2>
+        <p class="muted small">You can change these per email with the ✓✓ button next to the Send button in Gmail or Outlook.</p>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" data-setting="trackByDefault"><span></span>Track opens on new emails</label>
+          <label class="switch" id="linksSetting"><input type="checkbox" data-setting="trackLinksByDefault"><span></span>Track link clicks <span class="pill">own server</span></label>
+          <label class="inline">Follow-up reminder if not opened
+            <select class="input" data-setting="remindDays">
+              <option value="0">Never</option><option value="1">After 1 day</option><option value="2">After 2 days</option>
+              <option value="3">After 3 days</option><option value="7">After 1 week</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h2>3 · Notifications &amp; display</h2>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" data-setting="notifyOpens"><span></span>Desktop notification when an email is opened</label>
+          <label class="switch"><input type="checkbox" data-setting="notifyClicks"><span></span>Desktop notification when a link is clicked <span class="pill">own server</span></label>
+          <label class="switch"><input type="checkbox" data-setting="showFiltered"><span></span>Show filtered events (bots, prefetches, your own views) in timelines</label>
+        </div>
+        <p id="savedNote" class="small muted"></p>
+      </div>
+
+      <div class="card panel">
+        <h2>4 · Troubleshooting</h2>
+        <p class="muted small">Not getting notifications? Run the check — it tests every step from sending to the notification.</p>
+        <div class="form-actions">
+          <button class="btn primary" type="button" id="diagBtn">Run check</button>
+          <button class="btn" type="button" id="testNotifBtn">Send test notification</button>
+        </div>
+        <ul id="diagOut" class="diag"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAIL DRAWER -->
+  <div id="drawerBackdrop" class="backdrop" hidden></div>
+  <aside id="drawer" class="drawer" hidden aria-modal="true" role="dialog">
+    <header class="drawer-head">
+      <div><h2 id="dSubject"></h2><p class="muted small" id="dMeta"></p></div>
+      <button class="btn ghost" id="dClose" aria-label="Close">✕</button>
+    </header>
+    <div class="drawer-body">
+      <div class="kpi-grid small-kpis">
+        <div class="kpi"><span>Opens</span><b id="dOpens"></b></div>
+        <div class="kpi"><span>First opened</span><b id="dFirst"></b></div>
+        <div class="kpi col-clicks"><span>Clicks</span><b id="dClicks"></b></div>
+      </div>
+      <h3>Activity</h3>
+      <ul id="dTimeline" class="timeline"></ul>
+      <div id="dLinksWrap"><h3>Tracked links</h3><ul id="dLinks" class="links"></ul></div>
+      <div class="drawer-foot"><button class="btn danger" id="dDelete">Delete tracking data</button></div>
+    </div>
+  </aside>
+</body>
+</html>

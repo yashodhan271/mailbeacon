@@ -1,0 +1,4 @@
+node_modules/
+.wrangler/
+server/credentials.local.txt
+*.zip

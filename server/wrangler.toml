@@ -1,0 +1,12 @@
+name = "mailbeacon"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mailbeacon"
+database_id = "REPLACE_WITH_DATABASE_ID"

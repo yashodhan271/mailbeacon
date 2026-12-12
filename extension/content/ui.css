@@ -1,0 +1,46 @@
+/* MailBeacon — webmail UI (Gmail, Outlook). Every selector is prefixed with .mb- to avoid touching Gmail styles. */
+.mb-td { padding-left: 8px !important; vertical-align: middle; }
+
+.mb-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; margin-left: 4px; border-radius: 50%;
+  color: #4f46e5; background: rgba(79, 70, 229, .1); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.mb-toggle:hover, .mb-toggle:focus-visible { background: rgba(79, 70, 229, .2); outline: none; }
+.mb-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mb-toggle.mb-off { color: #80868b; background: rgba(128, 134, 139, .12); }
+.mb-toggle.mb-off svg { opacity: .55; }
+
+.mb-menu {
+  position: fixed; z-index: 2147483000; min-width: 240px; padding: 12px 14px;
+  background: #fff; color: #202124; border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .06);
+  font: 13px/1.4 "Google Sans", Roboto, Arial, sans-serif;
+}
+.mb-menu-title { font-weight: 600; font-size: 14px; color: #4f46e5; margin-bottom: 8px; }
+.mb-menu-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; }
+.mb-menu-row input { accent-color: #4f46e5; margin: 0; }
+.mb-menu-col { flex-direction: column; align-items: stretch; gap: 4px; cursor: default; }
+.mb-menu-col select { padding: 5px 6px; border-radius: 6px; border: 1px solid #dadce0; font: inherit; background: #fff; color: inherit; }
+.mb-disabled { opacity: .45; pointer-events: none; }
+.mb-menu-warn { margin-top: 8px; padding: 6px 8px; border-radius: 6px; background: #fef7e0; color: #7a5b00; }
+
+.mb-badge {
+  display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 10px;
+  padding: 3px 10px 3px 6px; border-radius: 999px; cursor: pointer;
+  background: #f1f3f4; color: #5f6368; font: 500 12px/18px "Google Sans", Roboto, Arial, sans-serif;
+}
+.mb-badge:hover { background: #e8eaed; }
+.mb-badge svg, .mb-row svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mb-badge.mb-read { background: #e3f4fd; color: #0b7fbd; }
+
+.mb-row { display: inline-flex; vertical-align: middle; margin-right: 6px; color: #9aa0a6; }
+.mb-row.mb-read { color: #34b7f1; }
+
+@media (prefers-color-scheme: dark) {
+  .mb-menu { background: #2d2e30; color: #e8eaed; }
+  .mb-menu-col select { background: #3c4043; border-color: #5f6368; }
+}
+
+.mb-toggle.mb-toggle-outlook { flex: none; margin: 0 4px; }
